@@ -1,4 +1,15 @@
 // =====================================
+// CONNEXION SUPABASE 💜
+// =====================================
+
+const SUPABASE_URL = "https://hhfsdsccmczerqvmcnpv.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_fh-xYDNkDNzn4jA86tkykA_RY4z_All";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+// =====================================
 // NOTRE PETIT MONDE 💜
 // =====================================
 
