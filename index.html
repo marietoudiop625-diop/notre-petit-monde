@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre Petit Monde 💜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CONNEXION -->
+    <section id="pageConnexion" class="connexion">
+        <h1>Notre Petit Monde 💜</h1>
+        <p>Un univers secret pour trois amies ✨</p>
+        <h2>Bienvenue les filles !</h2>
+
+        <input
+            type="password"
+            id="motDePasse"
+            placeholder="Entrez notre mot de passe"
+        >
+
+        <button onclick="verifierConnexion()">
+            Entrer dans notre univers 💜
+        </button>
+
+        <p id="erreurConnexion"></p>
+    </section>
+
+    <!-- SITE PRINCIPAL -->
+    <div id="contenuSite" style="display:none;">
+
+        <header>
+            <button onclick="deconnexion()">🔒 Déconnexion</button>
+            <h1>Notre Petit Monde ✨</h1>
+            <p>Trois amies, une seule histoire 💜</p>
+        </header>
+
+        <!-- MENU -->
+        <nav>
+            <a href="#" onclick="afficherPage('accueil'); return false;">🏠 Accueil</a>
+            <a href="#" onclick="afficherPage('souvenirs'); return false;">📸 Souvenirs</a>
+            <a href="#" onclick="afficherPage('messages'); return false;">💌 Messages</a>
+            <a href="#" onclick="afficherPage('confidences'); return false;">🤫 Confidences</a>
+            <a href="#" onclick="afficherPage('galerie'); return false;">🌷 Galerie</a>
+        </nav>
+
+        <main>
+
+            <!-- ACCUEIL -->
+            <section id="accueil" class="page">
+                <h2>Bienvenue dans notre univers 💕</h2>
+                <p>Un petit endroit rien qu'à nous trois.</p>
+
+                <section class="amies">
+
+                    <div class="carte">
+                        <img id="photoMarietou"
+                             src="https://placehold.co/150x150?text=Marietou"
+                             alt="Photo de Marietou">
+
+                        <h3>Marietou Diop</h3>
+                        <p>Notre petite étoile ✨</p>
+
+                        <input type="file" accept="image/*"
+                               onchange="changerPhoto(event, 'photoMarietou')">
+                    </div>
+
+                    <div class="carte">
+                        <img id="photoAstou"
+                             src="https://placehold.co/150x150?text=Astou"
+                             alt="Photo d'Astou">
+
+                        <h3>Astou Mbene Sarr</h3>
+                        <p>Notre perle 💜</p>
+
+                        <input type="file" accept="image/*"
+                               onchange="changerPhoto(event, 'photoAstou')">
+                    </div>
+
+                    <div class="carte">
+                        <img id="photoYama"
+                             src="https://placehold.co/150x150?text=Yama"
+                             alt="Photo de Yama">
+
+                        <h3>Yama Thiam</h3>
+                        <p>Notre bonheur 🌸</p>
+
+                        <input type="file" accept="image/*"
+                               onchange="changerPhoto(event, 'photoYama')">
+                    </div>
+
+                </section>
+
+                <button onclick="messageBienvenue()">
+                    Découvrir notre univers 💜
+                </button>
+            </section>
+
+            <!-- SOUVENIRS -->
+            <section id="souvenirs" class="page" style="display:none;">
+
+                <h2>📸 Notre album de souvenirs</h2>
+
+                <div class="publication">
+                    <h2>💌 Partager un souvenir</h2>
+
+                    <label for="nomAmie">Qui publie ? 💜</label>
+
+                    <select id="nomAmie">
+                        <option value="Marietou">Marietou 💜</option>
+                        <option value="Astou">Astou ✨</option>
+                        <option value="Yama">Yama 🌸</option>
+                    </select>
+
+                    <textarea id="textePublication"
+                              placeholder="Raconte-nous quelque chose... 💜"></textarea>
+
+                    <label for="photoPublication">Ajouter une photo</label>
+                    <input type="file" id="photoPublication" accept="image/*">
+
+                    <label for="videoPublication">Ajouter une vidéo</label>
+                    <input type="file" id="videoPublication" accept="video/*">
+
+                    <button onclick="publierSouvenir()">
+                        Publier ✨
+                    </button>
+                </div>
+
+                <div id="listePublications"></div>
+
+            </section>
+
+            <!-- MESSAGES -->
+            <section id="messages" class="page" style="display:none;">
+
+                <h2>💌 Notre messagerie privée</h2>
+                <p>Nos petits mots entre amies 💜</p>
+
+                <label for="nomExpediteurMessage">Qui écrit ? 💜</label>
+
+                <select id="nomExpediteurMessage">
+                    <option value="Marietou">Marietou 💜</option>
+                    <option value="Astou">Astou ✨</option>
+                    <option value="Yama">Yama 🌸</option>
+                </select>
+
+                <div id="listeMessages"></div>
+
+                <textarea id="texteMessage"
+                          placeholder="Écris un message à tes amies... 💕"></textarea>
+
+                <button onclick="envoyerMessage()" class="bouton-envoi">
+                    ➤ Envoyer
+                </button>
+
+            </section>
+
+            <!-- CONFIDENCES -->
+            <section id="confidences" class="page" style="display:none;">
+
+                <h2>🤫 Notre coin des confidences</h2>
+                <p>Un espace rien qu'à nous trois 💜</p>
+
+                <div class="publication">
+                    <h3>💌 Partager une confidence</h3>
+
+                    <label for="nomConfidence">Qui écrit ?</label>
+
+                    <select id="nomConfidence">
+                        <option value="Marietou">Marietou 💜</option>
+                        <option value="Astou">Astou ✨</option>
+                        <option value="Yama">Yama 🌸</option>
+                    </select>
+
+                    <textarea id="texteConfidence"
+                              placeholder="Écris ce que tu as sur le cœur... 🤍"></textarea>
+
+                    <button onclick="publierConfidence()">
+                        Partager ma confidence 💜
+                    </button>
+
+                </div>
+
+                <div id="listeConfidences"></div>
+
+            </section>
+
+            <!-- GALERIE -->
+            <section id="galerie" class="page" style="display:none;">
+
+                <h2>🌷 Notre Galerie 💜</h2>
+
+                <p>
+                    Nos plus beaux moments, nos sourires et nos souvenirs à trois. ✨
+                </p>
+
+                <div id="listeGalerie" class="galerie"></div>
+
+                <!-- PHOTO EN GRAND -->
+                <div id="visionneuse" class="visionneuse"
+                     style="display:none;">
+
+                    <button onclick="fermerPhoto()" class="fermerPhoto">
+                        &times;
+                    </button>
+
+                    <img id="photoEnGrand" src=""
+                         alt="Souvenir en grand">
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            Notre amitié est notre plus beau trésor 💜
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
