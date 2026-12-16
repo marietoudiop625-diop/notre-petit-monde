@@ -2,6 +2,8 @@
 // CONNEXION SUPABASE 💜
 // =====================================
 
+// REMPLACE CES DEUX VALEURS PAR LES TIENNES
+
 const SUPABASE_URL = "https://hhfsdsccmczerqvmcnpv.supabase.co/rest/v1/";
 const SUPABASE_ANON_KEY = "sb_publishable_fh-xYDNkDNzn4jA86tkykA_RY4z_All";
 
@@ -9,6 +11,8 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
 );
+
+
 // =====================================
 // NOTRE PETIT MONDE 💜
 // =====================================
@@ -16,7 +20,10 @@ const supabaseClient = window.supabase.createClient(
 // MESSAGE DE BIENVENUE
 
 function messageBienvenue() {
-    alert("Bienvenue dans notre petit univers ! 💜✨\n\nMarietou, Astou et Yama : trois amies, une belle histoire !");
+    alert(
+        "Bienvenue dans notre petit univers ! 💜✨\n\n" +
+        "Marietou, Astou et Yama : trois amies, une belle histoire !"
+    );
 }
 
 console.log("Bienvenue dans Notre Petit Monde ! 💜");
@@ -41,14 +48,17 @@ function enregistrerDonnees(cle, donnees) {
         return true;
     } catch (erreur) {
         console.error("Erreur de sauvegarde :", erreur);
-        alert("Le stockage est peut-être plein. Essaie avec un fichier plus léger 💜");
+        alert(
+            "Le stockage est peut-être plein. " +
+            "Essaie avec un fichier plus léger 💜"
+        );
         return false;
     }
 }
 
 
 // =====================================
-// SOUVENIRS
+// SOUVENIRS 🌷
 // =====================================
 
 const CLE = "notrePetitMondePublications";
@@ -87,6 +97,8 @@ function afficherPublications() {
         publication.appendChild(date);
         publication.appendChild(message);
 
+        // PHOTO
+
         if (post.image) {
             const photo = document.createElement("img");
             photo.src = post.image;
@@ -94,6 +106,8 @@ function afficherPublications() {
             photo.className = "media-souvenir";
             publication.appendChild(photo);
         }
+
+        // VIDÉO
 
         if (post.video) {
             const video = document.createElement("video");
@@ -114,7 +128,11 @@ function afficherPublications() {
         emojis.forEach(emoji => {
             const bouton = document.createElement("button");
             bouton.textContent = emoji;
-            bouton.classList.toggle("active", reactionsPost.includes(emoji));
+
+            bouton.classList.toggle(
+                "active",
+                reactionsPost.includes(emoji)
+            );
 
             bouton.onclick = function() {
                 const posts = recupererPublications();
@@ -125,11 +143,14 @@ function afficherPublications() {
                     posts[index].reactions = [];
                 }
 
-                const dejaPresent = posts[index].reactions.includes(emoji);
+                const dejaPresent =
+                    posts[index].reactions.includes(emoji);
 
                 if (dejaPresent) {
                     posts[index].reactions =
-                        posts[index].reactions.filter(r => r !== emoji);
+                        posts[index].reactions.filter(
+                            reaction => reaction !== emoji
+                        );
                 } else {
                     posts[index].reactions.push(emoji);
                 }
@@ -157,6 +178,7 @@ function afficherPublications() {
 
         (post.commentaires || []).forEach(commentaire => {
             const ligne = document.createElement("p");
+
             ligne.textContent =
                 "💜 " + commentaire.auteur + " : " + commentaire.texte;
 
@@ -233,7 +255,11 @@ function afficherPublications() {
         boutonSupprimer.textContent = "🗑️ Supprimer";
 
         boutonSupprimer.onclick = function() {
-            if (confirm("Veux-tu vraiment supprimer cette publication ? 💜")) {
+            if (
+                confirm(
+                    "Veux-tu vraiment supprimer cette publication ? 💜"
+                )
+            ) {
                 const posts = recupererPublications();
                 posts.splice(index, 1);
 
@@ -246,6 +272,7 @@ function afficherPublications() {
 
         actions.appendChild(boutonModifier);
         actions.appendChild(boutonSupprimer);
+
         publication.appendChild(actions);
 
         liste.prepend(publication);
@@ -253,7 +280,9 @@ function afficherPublications() {
 }
 
 
+// =====================================
 // PUBLIER UN SOUVENIR
+// =====================================
 
 function lireFichier(fichier) {
     return new Promise((resolve, reject) => {
@@ -284,7 +313,9 @@ async function publierSouvenir() {
     const video = videoInput.files[0];
 
     if (!texte && !fichier && !video) {
-        alert("Écris un message ou choisis une photo ou une vidéo 💜");
+        alert(
+            "Écris un message ou choisis une photo ou une vidéo 💜"
+        );
         return;
     }
 
@@ -314,50 +345,159 @@ async function publierSouvenir() {
 
             alert("Ton souvenir a été publié ! 💜✨");
         }
+
     } catch (erreur) {
         console.error(erreur);
-        alert("La publication a échoué. Essaie avec un fichier plus léger 💜");
+
+        alert(
+            "La publication a échoué. " +
+            "Essaie avec un fichier plus léger 💜"
+        );
     }
 }
 
 
 // =====================================
-// CONNEXION ET DÉCONNEXION
+// CONNEXION SUPABASE 💜
 // =====================================
 
-function verifierConnexion() {
-    const champ = document.getElementById("motDePasse");
-    const erreur = document.getElementById("erreurConnexion");
-    const pageConnexion = document.getElementById("pageConnexion");
-    const contenuSite = document.getElementById("contenuSite");
+function afficherSiteConnecte() {
+    const pageConnexion =
+        document.getElementById("pageConnexion");
 
-    if (!champ || !erreur || !pageConnexion || !contenuSite) return;
+    const contenuSite =
+        document.getElementById("contenuSite");
 
-    if (champ.value === "nous") {
+    if (pageConnexion) {
         pageConnexion.style.display = "none";
+    }
+
+    if (contenuSite) {
         contenuSite.style.display = "block";
+    }
 
-        afficherPublications();
-        afficherMessages();
-        afficherConfidences();
-        afficherGalerie();
+    chargerPhotos();
+    afficherPublications();
+    afficherMessages();
+    afficherConfidences();
+    afficherGalerie();
+}
 
-        alert("Bienvenue dans Notre Petit Monde ! 💜✨");
-    } else {
-        erreur.textContent = "Mot de passe incorrect ! Réessaie 💜";
+function afficherPageConnexion() {
+    const pageConnexion =
+        document.getElementById("pageConnexion");
+
+    const contenuSite =
+        document.getElementById("contenuSite");
+
+    if (contenuSite) {
+        contenuSite.style.display = "none";
+    }
+
+    if (pageConnexion) {
+        pageConnexion.style.display = "flex";
     }
 }
 
-function deconnexion() {
+async function verifierConnexion() {
+    const email =
+        document.getElementById("emailConnexion");
+
+    const champ =
+        document.getElementById("motDePasseConnexion");
+
+    const erreur =
+        document.getElementById("erreurConnexion");
+
+    if (!email || !champ || !erreur) return;
+
+    const adresseEmail = email.value.trim();
+    const motDePasse = champ.value;
+
+    erreur.textContent = "";
+
+    if (!adresseEmail || !motDePasse) {
+        erreur.textContent =
+            "Entre ton adresse e-mail et ton mot de passe 💜";
+        return;
+    }
+
+    try {
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: adresseEmail,
+                password: motDePasse
+            });
+
+        if (error) {
+            console.error("Erreur de connexion :", error);
+
+            erreur.textContent =
+                "Connexion impossible. Vérifie ton e-mail et ton mot de passe 💜";
+
+            return;
+        }
+
+        if (data.user) {
+            champ.value = "";
+            afficherSiteConnecte();
+
+            alert(
+                "Bienvenue dans Notre Petit Monde ! 💜✨"
+            );
+        }
+
+    } catch (erreurConnexion) {
+        console.error(erreurConnexion);
+
+        erreur.textContent =
+            "Une erreur est survenue. Vérifie ta connexion Internet 💜";
+    }
+}
+
+
+// =====================================
+// DÉCONNEXION
+// =====================================
+
+async function deconnexion() {
     const confirmation = confirm(
         "Veux-tu vraiment quitter Notre Petit Monde ? 💜"
     );
 
-    if (confirmation) {
-        document.getElementById("contenuSite").style.display = "none";
-        document.getElementById("pageConnexion").style.display = "flex";
-        document.getElementById("motDePasse").value = "";
-        document.getElementById("erreurConnexion").textContent = "";
+    if (!confirmation) return;
+
+    try {
+        const { error } =
+            await supabaseClient.auth.signOut();
+
+        if (error) {
+            console.error("Erreur de déconnexion :", error);
+
+            alert(
+                "La déconnexion a échoué. Réessaie 💜"
+            );
+
+            return;
+        }
+
+        afficherPageConnexion();
+
+        const champ =
+            document.getElementById("motDePasseConnexion");
+
+        const erreur =
+            document.getElementById("erreurConnexion");
+
+        if (champ) champ.value = "";
+        if (erreur) erreur.textContent = "";
+
+    } catch (erreurDeconnexion) {
+        console.error(erreurDeconnexion);
+
+        alert(
+            "Une erreur est survenue pendant la déconnexion 💜"
+        );
     }
 }
 
@@ -374,7 +514,9 @@ function recupererMessages() {
 
 function envoyerMessage() {
     const zone = document.getElementById("texteMessage");
-    const nom = document.getElementById("nomExpediteurMessage");
+
+    const nom =
+        document.getElementById("nomExpediteurMessage");
 
     if (!zone || !nom) return;
 
@@ -404,7 +546,9 @@ function envoyerMessage() {
 
 function afficherMessages() {
     const liste = document.getElementById("listeMessages");
-    const selectNom = document.getElementById("nomExpediteurMessage");
+
+    const selectNom =
+        document.getElementById("nomExpediteurMessage");
 
     if (!liste || !selectNom) return;
 
@@ -422,22 +566,27 @@ function afficherMessages() {
     messages.forEach((message, index) => {
         const carte = document.createElement("div");
 
-        carte.className = message.auteur === nomConnecte
-            ? "message message-moi"
-            : "message message-autre";
+        carte.className =
+            message.auteur === nomConnecte
+                ? "message message-moi"
+                : "message message-autre";
 
         // PHOTO DE PROFIL
 
-        const identifiantPhoto = photosAmies[message.auteur];
+        const identifiantPhoto =
+            photosAmies[message.auteur];
+
         const photoEnregistree = identifiantPhoto
             ? localStorage.getItem(identifiantPhoto)
             : null;
 
         if (photoEnregistree) {
             const photo = document.createElement("img");
+
             photo.src = photoEnregistree;
             photo.alt = "Photo de " + message.auteur;
             photo.className = "photo-message";
+
             carte.appendChild(photo);
         }
 
@@ -466,6 +615,7 @@ function afficherMessages() {
             carte.style.cursor = "pointer";
 
             const menu = document.createElement("div");
+
             menu.className = "actions-message";
             menu.style.display = "none";
 
@@ -483,7 +633,10 @@ function afficherMessages() {
                     message.texte
                 );
 
-                if (nouveauTexte === null || !nouveauTexte.trim()) {
+                if (
+                    nouveauTexte === null ||
+                    !nouveauTexte.trim()
+                ) {
                     return;
                 }
 
@@ -491,9 +644,15 @@ function afficherMessages() {
 
                 if (!messagesActuels[index]) return;
 
-                messagesActuels[index].texte = nouveauTexte.trim();
+                messagesActuels[index].texte =
+                    nouveauTexte.trim();
 
-                if (enregistrerDonnees(CLE_MESSAGES, messagesActuels)) {
+                if (
+                    enregistrerDonnees(
+                        CLE_MESSAGES,
+                        messagesActuels
+                    )
+                ) {
                     afficherMessages();
                 }
             };
@@ -501,12 +660,19 @@ function afficherMessages() {
             supprimer.onclick = function(event) {
                 event.stopPropagation();
 
-                if (confirm("Veux-tu vraiment supprimer ce message ?")) {
+                if (
+                    confirm("Veux-tu vraiment supprimer ce message ?")
+                ) {
                     const messagesActuels = recupererMessages();
 
                     messagesActuels.splice(index, 1);
 
-                    if (enregistrerDonnees(CLE_MESSAGES, messagesActuels)) {
+                    if (
+                        enregistrerDonnees(
+                            CLE_MESSAGES,
+                            messagesActuels
+                        )
+                    ) {
                         afficherMessages();
                     }
                 }
@@ -514,11 +680,14 @@ function afficherMessages() {
 
             menu.appendChild(modifier);
             menu.appendChild(supprimer);
+
             carte.appendChild(menu);
 
             carte.onclick = function() {
                 menu.style.display =
-                    menu.style.display === "none" ? "block" : "none";
+                    menu.style.display === "none"
+                        ? "block"
+                        : "none";
             };
         }
 
@@ -538,7 +707,8 @@ function afficherPage(nomPage) {
         page.style.display = "none";
     });
 
-    const pageChoisie = document.getElementById(nomPage);
+    const pageChoisie =
+        document.getElementById(nomPage);
 
     if (pageChoisie) {
         pageChoisie.style.display = "block";
@@ -546,10 +716,21 @@ function afficherPage(nomPage) {
 
     window.scrollTo(0, 0);
 
-    if (nomPage === "messages") afficherMessages();
-    if (nomPage === "confidences") afficherConfidences();
-    if (nomPage === "souvenirs") afficherPublications();
-    if (nomPage === "galerie") afficherGalerie();
+    if (nomPage === "messages") {
+        afficherMessages();
+    }
+
+    if (nomPage === "confidences") {
+        afficherConfidences();
+    }
+
+    if (nomPage === "souvenirs") {
+        afficherPublications();
+    }
+
+    if (nomPage === "galerie") {
+        afficherGalerie();
+    }
 }
 
 
@@ -564,15 +745,20 @@ function recupererConfidences() {
 }
 
 function publierConfidence() {
-    const zone = document.getElementById("texteConfidence");
-    const nom = document.getElementById("nomConfidence");
+    const zone =
+        document.getElementById("texteConfidence");
+
+    const nom =
+        document.getElementById("nomConfidence");
 
     if (!zone || !nom) return;
 
     const texte = zone.value.trim();
 
     if (!texte) {
-        alert("Écris quelque chose avant de partager 💜");
+        alert(
+            "Écris quelque chose avant de partager 💜"
+        );
         return;
     }
 
@@ -584,17 +770,27 @@ function publierConfidence() {
         date: new Date().toLocaleString("fr-FR")
     });
 
-    if (enregistrerDonnees(CLE_CONFIDENCES, confidences)) {
+    if (
+        enregistrerDonnees(
+            CLE_CONFIDENCES,
+            confidences
+        )
+    ) {
         zone.value = "";
         afficherConfidences();
 
-        alert("Ta confidence a été partagée 💜✨");
+        alert(
+            "Ta confidence a été partagée 💜✨"
+        );
     }
 }
 
 function afficherConfidences() {
-    const liste = document.getElementById("listeConfidences");
-    const selectNom = document.getElementById("nomConfidence");
+    const liste =
+        document.getElementById("listeConfidences");
+
+    const selectNom =
+        document.getElementById("nomConfidence");
 
     if (!liste || !selectNom) return;
 
@@ -611,18 +807,23 @@ function afficherConfidences() {
 
     confidences.forEach((confidence, index) => {
         const carte = document.createElement("div");
+
         carte.className = "message";
 
-        const identifiantPhoto = photosAmies[confidence.auteur];
+        const identifiantPhoto =
+            photosAmies[confidence.auteur];
+
         const photoEnregistree = identifiantPhoto
             ? localStorage.getItem(identifiantPhoto)
             : null;
 
         if (photoEnregistree) {
             const photo = document.createElement("img");
+
             photo.src = photoEnregistree;
             photo.alt = "Photo de " + confidence.auteur;
             photo.className = "photo-message";
+
             carte.appendChild(photo);
         }
 
@@ -633,16 +834,19 @@ function afficherConfidences() {
         texte.textContent = confidence.texte;
 
         const date = document.createElement("small");
-        date.textContent = "🕒 " + confidence.date;
+        date.textContent = "🕒 " + (confidence.date || "");
 
         carte.appendChild(auteur);
         carte.appendChild(texte);
         carte.appendChild(date);
 
+        // MODIFIER ET SUPPRIMER SES CONFIDENCES
+
         if (confidence.auteur === nomConnecte) {
             carte.style.cursor = "pointer";
 
             const menu = document.createElement("div");
+
             menu.style.display = "none";
 
             const modifier = document.createElement("button");
@@ -659,7 +863,10 @@ function afficherConfidences() {
                     confidence.texte
                 );
 
-                if (nouveauTexte === null || !nouveauTexte.trim()) {
+                if (
+                    nouveauTexte === null ||
+                    !nouveauTexte.trim()
+                ) {
                     return;
                 }
 
@@ -667,9 +874,15 @@ function afficherConfidences() {
 
                 if (!listeActuelle[index]) return;
 
-                listeActuelle[index].texte = nouveauTexte.trim();
+                listeActuelle[index].texte =
+                    nouveauTexte.trim();
 
-                if (enregistrerDonnees(CLE_CONFIDENCES, listeActuelle)) {
+                if (
+                    enregistrerDonnees(
+                        CLE_CONFIDENCES,
+                        listeActuelle
+                    )
+                ) {
                     afficherConfidences();
                 }
             };
@@ -677,12 +890,22 @@ function afficherConfidences() {
             supprimer.onclick = function(event) {
                 event.stopPropagation();
 
-                if (confirm("Veux-tu vraiment supprimer cette confidence ?")) {
-                    const listeActuelle = recupererConfidences();
+                if (
+                    confirm(
+                        "Veux-tu vraiment supprimer cette confidence ?"
+                    )
+                ) {
+                    const listeActuelle =
+                        recupererConfidences();
 
                     listeActuelle.splice(index, 1);
 
-                    if (enregistrerDonnees(CLE_CONFIDENCES, listeActuelle)) {
+                    if (
+                        enregistrerDonnees(
+                            CLE_CONFIDENCES,
+                            listeActuelle
+                        )
+                    ) {
                         afficherConfidences();
                     }
                 }
@@ -690,11 +913,14 @@ function afficherConfidences() {
 
             menu.appendChild(modifier);
             menu.appendChild(supprimer);
+
             carte.appendChild(menu);
 
             carte.onclick = function() {
                 menu.style.display =
-                    menu.style.display === "none" ? "block" : "none";
+                    menu.style.display === "none"
+                        ? "block"
+                        : "none";
             };
         }
 
@@ -704,7 +930,7 @@ function afficherConfidences() {
 
 
 // =====================================
-// PHOTOS DE PROFIL
+// PHOTOS DE PROFIL 📸
 // =====================================
 
 function changerPhoto(event, identifiant) {
@@ -720,19 +946,29 @@ function changerPhoto(event, identifiant) {
     const lecteur = new FileReader();
 
     lecteur.onload = function() {
-        const image = document.getElementById(identifiant);
+        const image =
+            document.getElementById(identifiant);
 
         if (!image) return;
 
         try {
-            localStorage.setItem(identifiant, lecteur.result);
+            localStorage.setItem(
+                identifiant,
+                lecteur.result
+            );
+
             image.src = lecteur.result;
 
             afficherMessages();
             afficherConfidences();
+
         } catch (erreur) {
             console.error(erreur);
-            alert("Cette photo est trop lourde. Essaie une image plus légère 💜");
+
+            alert(
+                "Cette photo est trop lourde. " +
+                "Essaie une image plus légère 💜"
+            );
         }
     };
 
@@ -747,8 +983,11 @@ function chargerPhotos() {
     ];
 
     photos.forEach(identifiant => {
-        const photoEnregistree = localStorage.getItem(identifiant);
-        const image = document.getElementById(identifiant);
+        const photoEnregistree =
+            localStorage.getItem(identifiant);
+
+        const image =
+            document.getElementById(identifiant);
 
         if (photoEnregistree && image) {
             image.src = photoEnregistree;
@@ -762,7 +1001,8 @@ function chargerPhotos() {
 // =====================================
 
 function afficherGalerie() {
-    const galerie = document.getElementById("listeGalerie");
+    const galerie =
+        document.getElementById("listeGalerie");
 
     if (!galerie) return;
 
@@ -779,8 +1019,11 @@ function afficherGalerie() {
             photo.style.cursor = "pointer";
 
             photo.onclick = function() {
-                const visionneuse = document.getElementById("visionneuse");
-                const photoEnGrand = document.getElementById("photoEnGrand");
+                const visionneuse =
+                    document.getElementById("visionneuse");
+
+                const photoEnGrand =
+                    document.getElementById("photoEnGrand");
 
                 if (!visionneuse || !photoEnGrand) return;
 
@@ -794,8 +1037,11 @@ function afficherGalerie() {
 }
 
 function fermerPhoto() {
-    const visionneuse = document.getElementById("visionneuse");
-    const photoEnGrand = document.getElementById("photoEnGrand");
+    const visionneuse =
+        document.getElementById("visionneuse");
+
+    const photoEnGrand =
+        document.getElementById("photoEnGrand");
 
     if (visionneuse) {
         visionneuse.style.display = "none";
@@ -808,22 +1054,58 @@ function fermerPhoto() {
 
 
 // =====================================
-// DÉMARRAGE DU SITE
+// DÉMARRAGE DU SITE 💜
 // =====================================
 
-chargerPhotos();
-afficherPublications();
-afficherMessages();
-afficherConfidences();
-afficherGalerie();
+async function initialiserSite() {
+    afficherPageConnexion();
 
-const zoneMessage = document.getElementById("texteMessage");
+    try {
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) {
+            console.error(
+                "Erreur de récupération de session :",
+                error
+            );
+
+            return;
+        }
+
+        if (data.session) {
+            afficherSiteConnecte();
+        }
+
+    } catch (erreur) {
+        console.error(
+            "Erreur au démarrage :",
+            erreur
+        );
+    }
+}
+
+initialiserSite();
+
+
+// =====================================
+// ENVOYER UN MESSAGE AVEC ENTRÉE
+// =====================================
+
+const zoneMessage =
+    document.getElementById("texteMessage");
 
 if (zoneMessage) {
-    zoneMessage.addEventListener("keydown", function(event) {
-        if (event.key === "Enter" && !event.shiftKey) {
-            event.preventDefault();
-            envoyerMessage();
+    zoneMessage.addEventListener(
+        "keydown",
+        function(event) {
+            if (
+                event.key === "Enter" &&
+                !event.shiftKey
+            ) {
+                event.preventDefault();
+                envoyerMessage();
+            }
         }
-    });
+    );
 }
