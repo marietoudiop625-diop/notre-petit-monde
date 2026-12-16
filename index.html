@@ -9,23 +9,30 @@
 <body>
 
     <!-- CONNEXION -->
-    <section id="pageConnexion" class="connexion">
-        <h1>Notre Petit Monde 💜</h1>
-        <p>Un univers secret pour trois amies ✨</p>
-        <h2>Bienvenue les filles !</h2>
+    <!-- CONNEXION SUPABASE -->
+<section id="pageConnexion" class="connexion">
+    <h1>Notre Petit Monde 💜</h1>
+    <p>Un univers secret pour trois amies ✨</p>
+    <h2>Bienvenue les filles !</h2>
 
-        <input
-            type="password"
-            id="motDePasse"
-            placeholder="Entrez notre mot de passe"
-        >
+    <input
+        type="email"
+        id="emailConnexion"
+        placeholder="Votre adresse e-mail"
+    >
 
-        <button onclick="verifierConnexion()">
-            Entrer dans notre univers 💜
-        </button>
+    <input
+        type="password"
+        id="motDePasseConnexion"
+        placeholder="Votre mot de passe personnel"
+    >
 
-        <p id="erreurConnexion"></p>
-    </section>
+    <button onclick="verifierConnexion()">
+        Entrer dans notre univers 💜
+    </button>
+
+    <p id="erreurConnexion"></p>
+</section>
 
     <!-- SITE PRINCIPAL -->
     <div id="contenuSite" style="display:none;">
